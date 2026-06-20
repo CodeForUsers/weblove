@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- =====================
+       SEO básico
+       ===================== -->
+  <title>Una invitación especial para ti ✨ | Cita Bonita</title>
+  <meta name="description" content="Alguien especial tiene algo bonito que preguntarte. Abre esto y descúbrelo.">
+  <meta name="author" content="Cita Bonita">
+  <link rel="canonical" href="">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Una invitación especial para ti ✨">
+  <meta property="og:description" content="Alguien especial tiene algo bonito que preguntarte. Abre esto y descúbrelo.">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Una invitación especial para ti ✨">
+  <meta name="twitter:description" content="Alguien especial tiene algo bonito que preguntarte.">
+
+  <!-- Indexación privada -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Favicon emoji -->
+  <link id="dynamic-favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Una invitación especial",
+    "description": "Mini web de invitación romántica para pedir una cita.",
+    "inLanguage": "es"
+  }
+  </script>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- GSAP — sin defer para asegurar disponibilidad -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- Música de fondo (Audio y Botón) -->
+  <audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+  </audio>
+  <button id="btn-music" class="music-btn" aria-label="Reproducir música" title="Música de fondo">
+    <i data-lucide="music" class="music-icon"></i>
+  </button>
+
+  <!-- Capa del Sobre Interactivo -->
+  <div id="envelope-layer" class="envelope-wrapper">
+    <div class="envelope" id="envelope-element">
+      <div class="envelope-flap" id="envelope-flap"></div>
+      <div class="envelope-body"></div>
+      <div class="envelope-seal" id="envelope-seal">
+        <i data-lucide="heart" class="seal-icon"></i>
+      </div>
+    </div>
+    <p class="envelope-hint" id="envelope-hint">Toca para abrir 💌</p>
+  </div>
+
+  <!-- Orbes de fondo para el efecto glass -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+    <div class="bg-orb bg-orb--4"></div>
+  </div>
+
+  <!-- Capa de flores y corazones cayendo (se activa al aceptar) -->
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <!-- Partículas decorativas de fondo -->
+  <div id="particles" aria-hidden="true"></div>
+
+  <!-- Efecto shimmer detrás de la tarjeta activa -->
+  <div id="card-glow" aria-hidden="true"></div>
+
+  <!-- App principal -->
+  <div id="app" class="app-hidden">
+    <div id="scene" role="main" aria-live="polite" aria-label="Flujo de invitación"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p><span data-i18n="footer_text">Creado con amor ❤️ por David Carreres Gómez &copy; </span><span id="current-year"></span></p>
+  </footer>
+
+  <!-- Lógica -->
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
